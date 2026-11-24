@@ -1,0 +1,89 @@
+// Nyxuri Custom Configuration
+// 
+// Any modifications in this file will be safely preserved during system updates.
+// You can put your personal configuration habits here, for example:
+// 
+// 任何在此文件中的修改都会在系统更新时被安全保留。
+// 你可以把针对你个人习惯的配置写在这里，例如：
+// 
+// spawn-at-startup "fcitx5" "-d"
+// spawn-at-startup "easyeffects" "--gapplication-service"
+// 
+// window-rule {
+//     match app-id="my-custom-app"
+//     open-floating true
+// }
+debug {
+    render-drm-device "/dev/dri/renderD129"
+}
+
+output "IPS, Inc. (Intellectual Property Solutions, Inc.) MS27GQ2K-i1 Unknown" {
+    mode "2560x1440@144.000"
+    scale 1
+}
+
+output "Xiaomi Corporation P24FBA-RAGL 5438300014421" {
+    mode "1920x1080@100.000"
+    scale 1
+}
+
+output "eDP-1" {
+    mode "1920x1080@144.003"
+    scale 1
+}
+
+// =============================================================================
+// Vim-бинды (hjkl). Переопределяют binds.kdl, т.к. этот файл подключается последним.
+// =============================================================================
+binds {
+    // Фокус
+    Mod+H { focus-column-or-monitor-left; }
+    Mod+L { focus-column-or-monitor-right; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+
+    // Перемещение окна/колонки
+    Mod+Shift+H { move-column-left-or-to-monitor-left; }
+    Mod+Shift+L { move-column-right-or-to-monitor-right; }
+    Mod+Shift+J { move-window-down-or-to-workspace-down; }
+    Mod+Shift+K { move-window-up-or-to-workspace-up; }
+
+    // Мониторы
+    Mod+Ctrl+H { focus-monitor-left; }
+    Mod+Ctrl+L { focus-monitor-right; }
+    Mod+Ctrl+J { focus-monitor-down; }
+    Mod+Ctrl+K { focus-monitor-up; }
+    Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
+    Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
+    Mod+Ctrl+Shift+J { move-column-to-monitor-down; }
+    Mod+Ctrl+Shift+K { move-column-to-monitor-up; }
+
+    // Размер
+    Mod+Alt+H { set-column-width "-5%"; }
+    Mod+Alt+L { set-column-width "+5%"; }
+    Mod+Alt+J { set-window-height "-5%"; }
+    Mod+Alt+K { set-window-height "+5%"; }
+
+    // Переходы (0 / $ в vim)
+    Mod+0       { focus-column-first; }
+    Mod+Shift+0 { focus-column-last; }
+
+    // Рабочие столы (Mod+U/D уже в binds.kdl)
+    Mod+Shift+U { move-column-to-workspace-up; }
+    Mod+Shift+D { move-column-to-workspace-down; }
+    Mod+O repeat=false { toggle-overview; }
+    Mod+Shift+O { focus-workspace-previous; }
+
+    // Блокировка экрана переехала с Mod+L
+    Mod+Escape { spawn "~/.config/niri/scripts/shell-action.sh" "lock"; }
+
+    // Файловые менеджеры: yazi вместо nautilus на Mod+E
+    Mod+E { spawn "kitty" "--class" "yazi" "-e" "yazi"; }
+    Mod+Shift+E { spawn "nautilus"; }
+}
+
+// Редактор по умолчанию для всего, что запускается из niri (в т.ч. yazi на Mod+E)
+environment {
+    EDITOR "nvim"
+    VISUAL "nvim"
+}

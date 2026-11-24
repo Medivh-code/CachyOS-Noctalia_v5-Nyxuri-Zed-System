@@ -1,0 +1,13 @@
+# Личные настройки noctalia, переживают `nyxuri update` (имя содержит __custom__).
+# Noctalia читает все *.toml из этой папки по алфавиту, "zz" — чтобы этот файл
+# применялся последним и перекрывал noctalia-config.toml из Nyxuri.
+# Настройки из GUI лежат отдельно: ~/.local/state/noctalia/settings.toml (Nyxuri его не трогает).
+
+[bar.bar]
+capsule_border = "outline_variant"
+
+[location]
+auto_locate = true
+
+[weather]
+enabled = true

@@ -1,0 +1,30 @@
+# Что сохраняет backup.sh и раскладывает restore.sh.
+# Пути относительно $HOME. Папки копируются целиком. Пустые строки и # игнорируются.
+# Конфиги, которые Nyxuri разворачивает сам, здесь НЕ нужны — только личные правки.
+
+# --- niri (Nyxuri сохраняет __custom__ и эти файлы при update) ---
+.config/niri/__custom__.kdl
+.config/niri/input__custom__.kdl
+.config/niri/monitor.kdl
+.config/niri/effects_normal.kdl
+.config/niri/glow.kdl
+
+# --- fish ---
+.config/fish/conf.d/__custom__.fish
+.local/share/fish/vendor_completions.d
+
+# --- kitty ---
+.config/kitty/__custom__.conf
+
+# --- noctalia ---
+.config/noctalia/zz__custom__.toml
+.config/noctalia/tools/orbit-items__custom__.toml
+.local/state/noctalia/settings.toml
+
+# --- Nyxuri: личные пресеты (Zed: personal) ---
+.config/nyxuri/presets
+
+# --- приложения вне Nyxuri ---
+.config/yazi
+.config/mimeapps.list
+.gitconfig

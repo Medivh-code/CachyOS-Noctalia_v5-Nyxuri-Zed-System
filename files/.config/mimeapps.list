@@ -1,0 +1,6 @@
+
+[Default Applications]
+x-scheme-handler/incy=incy.desktop
+x-scheme-handler/awg=incy.desktop
+x-scheme-handler/amneziawg=incy.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
